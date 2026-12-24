@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support Tickets — CampusMind AI (MCE)</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=3" />
+</head>
+<body>
+  <div class="top-accent"></div>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">CM</span>
+        <div>
+          <div class="brand-title">CampusMind AI <span class="brand-badge">RAG</span></div>
+          <div class="brand-subtitle">Mahendra College of Engineering &middot; Official AI Helpdesk</div>
+        </div>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="index.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Student Chat
+          </a>
+          <a href="tickets.html" class="nav-link active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>
+            Support Tickets
+          </a>
+          <a href="admin.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Admin Portal
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <div class="eyebrow">Mahendra College of Engineering &middot; Helpdesk</div>
+        <h1>Support Ticket System</h1>
+        <p>Escalate unanswered questions to college staff, track live resolution progress by Ticket ID, or manage tickets from the admin console.</p>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="studentTab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Student Portal
+      </button>
+      <button type="button" class="tab-btn" data-tab="adminTab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Admin Ticket Viewer
+      </button>
+    </div>
+
+    <div id="ticketAlert" class="hidden"></div>
+
+    <!-- Student Tab -->
+    <section id="studentTab">
+      <div class="two-col">
+        <!-- Create Ticket -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Raise a Support Ticket</h2>
+              <div class="muted">We'll generate a unique Ticket ID for tracking</div>
+            </div>
+            <span class="chip chip-neutral">Demo data only</span>
+          </div>
+          <div class="card-body">
+            <form id="ticketForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="studentName">Name (Use Fictional Demo Name)</label>
+                  <input type="text" id="studentName" class="form-control" placeholder="e.g., Arjun Kumar (Demo)" required minlength="2" />
+                </div>
+                <div class="form-group">
+                  <label for="studentEmail">Email (Use Demo Email)</label>
+                  <input type="email" id="studentEmail" class="form-control" placeholder="e.g., demo.student@mce-demo.edu.in" required />
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="department">Department</label>
+                  <input type="text" id="department" class="form-control" value="B.Tech AI & DS" required />
+                </div>
+                <div class="form-group">
+                  <label for="ticketCategory">Category</label>
+                  <select id="ticketCategory" class="form-control">
+                    <option value="Examination">Examination</option>
+                    <option value="Attendance">Attendance</option>
+                    <option value="Fees">Fees</option>
+                    <option value="Scholarship">Scholarship</option>
+                    <option value="Placement">Placement</option>
+                    <option value="Hostel">Hostel</option>
+                    <option value="General enquiry">General enquiry</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="ticketLanguage">Preferred Response Language</label>
+                <select id="ticketLanguage" class="form-control">
+                  <option value="en">English</option>
+                  <option value="ta">தமிழ் (Tamil)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="ticketQuestion">Your Question / Issue</label>
+                <textarea id="ticketQuestion" class="form-control" placeholder="Describe your question clearly in English or Tamil..." required minlength="5"></textarea>
+              </div>
+
+              <button type="submit" id="submitTicketBtn" class="btn btn-primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                Submit Support Ticket
+              </button>
+            </form>
+
+            <div id="createdTicketCard" class="alert alert-success hidden" style="margin-top: 1rem; margin-bottom:0;"></div>
+          </div>
+        </div>
+
+        <!-- Track Ticket -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Track Ticket Status</h2>
+              <div class="muted">Enter your Ticket ID to check live progress</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <form id="lookupForm" class="chat-form">
+              <input type="text" id="lookupIdInput" class="form-control" placeholder="CM-2026-XXXXXX" required />
+              <button type="submit" class="btn btn-primary">Track</button>
+            </form>
+            <div id="lookupResult" style="margin-top: 1rem;">
+              <div class="muted" style="padding:1rem; background:var(--slate-50); border:1px dashed var(--slate-300); border-radius:var(--radius-sm); text-align:center;">
+                Your ticket status timeline and staff reply will appear here.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin Tab -->
+    <section id="adminTab" class="hidden">
+      <div id="ticketLoginCard" class="auth-wrapper">
+        <div class="auth-card">
+          <div class="auth-card-banner">
+            <span class="auth-shield">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </span>
+            <h2>Staff Ticket Sign In</h2>
+            <p>Mahendra College of Engineering &middot; Helpdesk Administration</p>
+          </div>
+          <div class="auth-card-body">
+            <form id="ticketAdminLoginForm">
+              <div class="form-group">
+                <label for="ticketAdminUsername">Admin ID</label>
+                <input type="text" id="ticketAdminUsername" class="form-control" placeholder="Enter Admin ID" autocomplete="username" required />
+              </div>
+              <div class="form-group">
+                <label for="ticketAdminPassword">Password</label>
+                <div class="pw-wrap">
+                  <input type="password" id="ticketAdminPassword" class="form-control" style="padding-right:3.8rem;" placeholder="Enter Password" autocomplete="current-password" required />
+                  <button type="button" class="pw-toggle" data-toggle-pw="ticketAdminPassword">Show</button>
+                </div>
+              </div>
+              <button type="submit" id="ticketLoginBtn" class="btn btn-primary" style="width:100%;">Login &amp; View Tickets</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div id="ticketAdminPanel" class="hidden">
+        <div class="session-bar">
+          <div class="session-bar-left">
+            <span class="status-dot online"></span>
+            <div>
+              <strong>Signed in as <span id="ticketAdminUser">admin</span></strong>
+              <div class="muted">Mahendra College of Engineering &mdash; Helpdesk Staff Panel</div>
+            </div>
+          </div>
+          <div class="toolbar">
+            <span id="ticketAdminStatus" class="badge badge-resolved">Authorized</span>
+            <button type="button" id="ticketLogoutBtn" class="btn btn-secondary btn-sm">Logout</button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Total Shown</div>
+              <div class="stat-value" id="tkTotal">0</div>
+            </div>
+            <span class="stat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"/></svg>
+            </span>
+          </div>
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Open</div>
+              <div class="stat-value" id="tkOpen">0</div>
+            </div>
+            <span class="stat-icon amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </span>
+          </div>
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">In Progress</div>
+              <div class="stat-value" id="tkProgress">0</div>
+            </div>
+            <span class="stat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </span>
+          </div>
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Resolved</div>
+              <div class="stat-value" id="tkResolved">0</div>
+            </div>
+            <span class="stat-icon green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>All Support Tickets</h2>
+            <div class="toolbar">
+              <select id="filterStatus" class="form-control" style="width:auto; padding:0.42rem 0.65rem;">
+                <option value="">All Statuses</option>
+                <option value="Open">Open</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Resolved">Resolved</option>
+                <option value="Closed">Closed</option>
+              </select>
+              <select id="filterCategory" class="form-control" style="width:auto; padding:0.42rem 0.65rem;">
+                <option value="">All Categories</option>
+                <option value="Examination">Examination</option>
+                <option value="Attendance">Attendance</option>
+                <option value="Fees">Fees</option>
+                <option value="Scholarship">Scholarship</option>
+                <option value="Placement">Placement</option>
+                <option value="Hostel">Hostel</option>
+                <option value="General enquiry">General enquiry</option>
+              </select>
+              <button type="button" id="refreshTicketsBtn" class="btn btn-secondary btn-sm">Refresh</button>
+            </div>
+          </div>
+          <div class="card-body" style="padding:0;">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Ticket ID</th>
+                    <th>Student (Demo)</th>
+                    <th>Category</th>
+                    <th>Question</th>
+                    <th>Status</th>
+                    <th>Staff Response &amp; Update</th>
+                  </tr>
+                </thead>
+                <tbody id="adminTicketsBody">
+                  <tr>
+                    <td colspan="6" class="muted" style="padding:1.25rem;">Loading support tickets...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span><strong>CampusMind AI</strong> &mdash; Mahendra College of Engineering (MCE)</span>
+      <span>Support Ticket Management &middot; SQLite Persistent Storage</span>
+    </div>
+  </footer>
+
+  <script src="js/config.js?v=4"></script>
+  <script src="js/tickets.js?v=4"></script>
+</body>
+</html>

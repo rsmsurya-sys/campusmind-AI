@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+backend/.venv/
+venv/
+.venv/
+
+# Environment & Secrets (NEVER commit real keys)
+.env
+backend/.env
+*.pem
+*.key
+
+# Persistent Runtime Data
+backend/data/
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Snapshots
+.snapshots/

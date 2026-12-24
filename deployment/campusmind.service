@@ -1,0 +1,18 @@
+[Unit]
+Description=CampusMind AI FastAPI Backend (Uvicorn)
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/opt/campusmind/backend
+EnvironmentFile=/opt/campusmind/backend/.env
+ExecStart=/opt/campusmind/backend/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1
+Restart=always
+RestartSec=5
+StandardOutput=append:/var/log/campusmind/api.log
+StandardError=append:/var/log/campusmind/api-error.log
+
+[Install]
+WantedBy=multi-user.target

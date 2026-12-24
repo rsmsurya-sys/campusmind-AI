@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Portal — CampusMind AI (MCE)</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=3" />
+</head>
+<body>
+  <div class="top-accent"></div>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">CM</span>
+        <div>
+          <div class="brand-title">CampusMind AI <span class="brand-badge">RAG</span></div>
+          <div class="brand-subtitle">Mahendra College of Engineering &middot; Official AI Helpdesk</div>
+        </div>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="index.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Student Chat
+          </a>
+          <a href="tickets.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>
+            Support Tickets
+          </a>
+          <a href="admin.html" class="nav-link active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Admin Portal
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="adminAlert" class="hidden"></div>
+
+    <!-- Admin Login Card -->
+    <section id="adminLoginCard" class="auth-wrapper">
+      <div class="auth-card">
+        <div class="auth-card-banner">
+          <span class="auth-shield">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
+          <h2>Admin Portal Sign In</h2>
+          <p>Mahendra College of Engineering &middot; Knowledge Base Management</p>
+        </div>
+        <div class="auth-card-body">
+          <form id="adminLoginForm">
+            <div class="form-group">
+              <label for="adminUsername">Admin ID</label>
+              <input type="text" id="adminUsername" class="form-control" placeholder="Enter Admin ID" autocomplete="username" required />
+            </div>
+            <div class="form-group">
+              <label for="adminPassword">Password</label>
+              <div class="pw-wrap">
+                <input type="password" id="adminPassword" class="form-control" style="padding-right:3.8rem;" placeholder="Enter Password" autocomplete="current-password" required />
+                <button type="button" class="pw-toggle" data-toggle-pw="adminPassword">Show</button>
+              </div>
+            </div>
+            <button type="submit" id="loginBtn" class="btn btn-primary" style="width:100%; margin-top:0.25rem;">Sign In to Dashboard</button>
+          </form>
+          <p class="muted" style="margin:0.9rem 0 0; text-align:center;">
+            Protected by server-side session authentication.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Protected Admin Dashboard -->
+    <div id="adminPanel" class="hidden">
+      <div class="page-header">
+        <div>
+          <div class="eyebrow">Mahendra College of Engineering &middot; Administration</div>
+          <h1>Knowledge Base Console</h1>
+          <p>Upload official PDF documents to automatically extract text, generate multilingual embeddings, and update ChromaDB.</p>
+        </div>
+        <div class="toolbar">
+          <span class="badge badge-resolved">Signed in: <span id="signedInUser">admin</span></span>
+          <button type="button" id="logoutBtn" class="btn btn-secondary btn-sm">Logout</button>
+        </div>
+      </div>
+
+      <!-- KPI Strip -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">Indexed PDFs</div>
+            <div class="stat-value" id="kpiDocs">0</div>
+            <div class="stat-sub">Active college documents</div>
+          </div>
+          <span class="stat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </span>
+        </div>
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">Vector Chunks</div>
+            <div class="stat-value" id="kpiChunks">0</div>
+            <div class="stat-sub">Stored in ChromaDB</div>
+          </div>
+          <span class="stat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+          </span>
+        </div>
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">Total Pages</div>
+            <div class="stat-value" id="kpiPages">0</div>
+            <div class="stat-sub">Extracted with pypdf</div>
+          </div>
+          <span class="stat-icon green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </span>
+        </div>
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">Storage Used</div>
+            <div class="stat-value" id="kpiSize">0 KB</div>
+            <div class="stat-sub">Local / S3 compatible</div>
+          </div>
+          <span class="stat-icon amber">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </span>
+        </div>
+      </div>
+
+      <!-- Live RAG Analytics Section -->
+      <div class="analytics-grid">
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2>Query Analytics by Category</h2>
+              <div class="muted">Anonymized smart-routing distribution</div>
+            </div>
+            <span class="chip" id="analyticsTotalBadge">0 queries</span>
+          </div>
+          <div class="card-body" id="analyticsCategoryBars">
+            <div class="muted">No chat queries recorded yet. Ask a question in Student Chat to populate analytics.</div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2>RAG Quality &amp; Language Split</h2>
+              <div class="muted">Live retrieval performance metrics</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; margin-bottom:1rem;">
+              <div class="mini-stat" style="padding:0.75rem;">
+                <div class="mini-stat-num" id="anResolutionRate">0%</div>
+                <div class="mini-stat-lbl">Answer Rate</div>
+              </div>
+              <div class="mini-stat" style="padding:0.75rem;">
+                <div class="mini-stat-num" id="anAvgScore">0.00</div>
+                <div class="mini-stat-lbl">Avg Match</div>
+              </div>
+            </div>
+            <div id="analyticsLangBars">
+              <div class="muted">Language breakdown will appear after queries.</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- PDF Upload Card -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2>Upload College PDF Document</h2>
+            <div class="muted">Accepted: Text-based PDF files &middot; Max 10 MB &middot; Validated server-side</div>
+          </div>
+          <span class="chip">EN + தமிழ் Search Ready</span>
+        </div>
+        <div class="card-body">
+          <form id="uploadForm">
+            <div id="dropzone" class="dropzone">
+              <span class="dropzone-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </span>
+              <p style="margin:0 0 0.35rem; font-weight:700; color:var(--navy-950);">
+                Drag &amp; drop a PDF circular, exam schedule, or policy document
+              </p>
+              <p class="muted" style="margin:0 0 0.85rem;">or browse from your computer</p>
+              <input type="file" id="pdfFile" accept=".pdf,application/pdf" required />
+              <div id="selectedFileInfo" class="hidden"></div>
+            </div>
+
+            <div class="form-grid" style="align-items: end;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="docCategory">Document Category (Smart Query Routing)</label>
+                <select id="docCategory" class="form-control">
+                  <option value="Examination">Examination</option>
+                  <option value="Attendance">Attendance</option>
+                  <option value="Fees">Fees</option>
+                  <option value="Scholarship">Scholarship</option>
+                  <option value="Placement">Placement</option>
+                  <option value="Hostel">Hostel</option>
+                  <option value="General enquiry">General enquiry</option>
+                </select>
+              </div>
+              <div style="display:flex; justify-content:flex-end;">
+                <button type="submit" id="uploadBtn" class="btn btn-primary">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  Upload &amp; Index PDF
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Indexed Documents Table -->
+      <section class="card stack-gap">
+        <div class="card-header">
+          <div>
+            <h2>Indexed Knowledge Base Documents</h2>
+            <div class="muted">Live inventory synchronized with ChromaDB and SQLite</div>
+          </div>
+          <button type="button" id="refreshDocsBtn" class="btn btn-secondary btn-sm">Refresh List</button>
+        </div>
+        <div class="card-body" style="padding:0;">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Document</th>
+                  <th>Category</th>
+                  <th>Pages</th>
+                  <th>Chunks</th>
+                  <th>Size</th>
+                  <th>Storage</th>
+                  <th>Uploaded</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="docsTableBody">
+                <tr>
+                  <td colspan="8" class="muted">Loading documents...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span><strong>CampusMind AI</strong> &mdash; Mahendra College of Engineering (MCE)</span>
+      <span>Admin Document Ingestion Console &middot; AWS S3 + ChromaDB Ready</span>
+    </div>
+  </footer>
+
+  <script src="js/config.js?v=4"></script>
+  <script src="js/admin.js?v=4"></script>
+</body>
+</html>
