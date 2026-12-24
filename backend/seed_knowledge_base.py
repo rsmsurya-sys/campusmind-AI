@@ -1,19 +1,19 @@
 """
-Seed the local CampusMind AI knowledge base from ../knowledge_base/*.pdf.
+Seed the CampusMind AI knowledge base from ../knowledge_base/*.pdf.
 
-This uses the exact same ingestion service (pypdf -> LangChain splitter ->
-SentenceTransformer -> ChromaDB + SQLite) as the admin POST /upload endpoint.
-
-Run from backend/:
-    python seed_knowledge_base.py
+Reusable from both CLI (`python seed_knowledge_base.py`) and FastAPI startup
+(`AUTO_SEED_ON_EMPTY=true` for ephemeral free-tier demos like Render).
 """
 
+import logging
 import uuid
 from pathlib import Path
 
 from app.database.db import init_db, insert_document, list_documents, utc_now_iso
 from app.services.embedding_service import embedding_service
 from app.services.storage_service import save_pdf
+
+logger = logging.getLogger(__name__)
 
 CATEGORY_MAP = {
     "examination_schedule_and_rules.pdf": "Examination",
@@ -26,23 +26,23 @@ CATEGORY_MAP = {
 }
 
 
-def main() -> None:
+def seed_knowledge_base(skip_existing: bool = True) -> int:
+    """Index sample PDFs from knowledge_base/ into SQLite + active vector store."""
     init_db()
     kb_dir = Path(__file__).resolve().parent.parent / "knowledge_base"
     if not kb_dir.exists():
-        print(f"knowledge_base directory not found: {kb_dir}")
-        return
+        logger.warning("knowledge_base directory not found: %s", kb_dir)
+        return 0
 
-    existing_names = {doc["filename"] for doc in list_documents()}
+    existing_names = {doc["filename"] for doc in list_documents()} if skip_existing else set()
     pdf_files = sorted(kb_dir.glob("*.pdf"))
     if not pdf_files:
-        print("No PDF files found in knowledge_base/. Run knowledge_base/generate_sample_pdfs.py first.")
-        return
+        logger.warning("No PDF files found in %s", kb_dir)
+        return 0
 
-    print(f"Found {len(pdf_files)} PDFs in {kb_dir}")
+    seeded = 0
     for pdf_path in pdf_files:
         if pdf_path.name in existing_names:
-            print(f"  [SKIP] {pdf_path.name} already indexed.")
             continue
 
         category = CATEGORY_MAP.get(pdf_path.name, "General enquiry")
@@ -69,9 +69,15 @@ def main() -> None:
                 "uploaded_at": utc_now_iso(),
             }
         )
+        seeded += 1
         print(f"  [OK] {pdf_path.name} -> {category} ({pages} pages, {chunks} chunks)")
 
-    print(f"Total chunks in ChromaDB: {embedding_service.count_chunks()}")
+    return seeded
+
+
+def main() -> None:
+    count = seed_knowledge_base(skip_existing=True)
+    print(f"Seeded {count} new document(s). Total chunks indexed: {embedding_service.count_chunks()}")
 
 
 if __name__ == "__main__":

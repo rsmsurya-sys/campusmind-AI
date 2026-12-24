@@ -45,7 +45,13 @@ class Settings(BaseSettings):
     chroma_collection: str = "campusmind_docs"
 
     # Embedding & Retrieval
+    # vector_store_backend: "chroma" (AWS EC2 / full) | "json_numpy" (lightweight Render 512MB)
+    vector_store_backend: str = "chroma"
+    # embedding_provider: "local" | "gemini" | "openai" | "tfidf" | "auto"
+    embedding_provider: str = "local"
     embedding_model: str = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+    vector_json_path: str = "./data/vectors.json"
+    auto_seed_on_empty: bool = False
     chunk_size: int = 600
     chunk_overlap: int = 120
     top_k_vector: int = 8
@@ -106,6 +112,12 @@ class Settings(BaseSettings):
     def chroma_path(self) -> Path:
         path = self.resolve_path(self.chroma_db_path)
         path.mkdir(parents=True, exist_ok=True)
+        return path
+
+    @property
+    def vectors_json_path(self) -> Path:
+        path = self.resolve_path(self.vector_json_path)
+        path.parent.mkdir(parents=True, exist_ok=True)
         return path
 
 

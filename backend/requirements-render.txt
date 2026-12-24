@@ -1,0 +1,20 @@
+# ================================================================
+# CampusMind AI — Lightweight Requirements (Render Free 512 MB Demo)
+# Omits torch, sentence-transformers, chromadb/grpcio, and boto3
+# so build finishes in <45s and runtime stays well under 120 MB RAM.
+# For full AWS EC2 deployment, use requirements.txt instead.
+# ================================================================
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+pydantic==2.10.4
+pydantic-settings==2.7.1
+python-dotenv==1.0.1
+
+langchain-core==0.3.29
+langchain-text-splitters==0.3.5
+rank-bm25==0.2.2
+numpy<2.0
+
+pypdf==5.1.0
+httpx==0.28.1

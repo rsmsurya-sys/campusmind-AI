@@ -16,10 +16,7 @@ For local testing against real S3:
 import logging
 import re
 from pathlib import Path
-from typing import Dict, Optional, Tuple
-
-import boto3
-from botocore.exceptions import BotoCoreError, ClientError
+from typing import Optional, Tuple
 
 from app.config import get_settings
 
@@ -34,11 +31,13 @@ def sanitize_filename(filename: str) -> str:
 
 
 def _get_s3_client():
+    import boto3
+
     settings = get_settings()
     return boto3.client("s3", region_name=settings.aws_region)
 
 
-def check_s3_status() -> Dict[str, str]:
+def check_s3_status() -> dict:
     """Check whether S3 is enabled and reachable via current IAM role / AWS profile."""
     settings = get_settings()
     if not settings.use_s3:
@@ -46,10 +45,12 @@ def check_s3_status() -> Dict[str, str]:
     if not settings.s3_bucket_name:
         return {"mode": "s3", "status": "missing_bucket_name", "bucket": ""}
     try:
+        from botocore.exceptions import BotoCoreError, ClientError
+
         client = _get_s3_client()
         client.head_bucket(Bucket=settings.s3_bucket_name)
         return {"mode": "s3", "status": "connected", "bucket": settings.s3_bucket_name}
-    except (ClientError, BotoCoreError) as exc:
+    except Exception as exc:
         logger.warning("S3 head_bucket check failed: %s", exc)
         return {"mode": "s3", "status": "unreachable", "bucket": settings.s3_bucket_name}
 
@@ -94,7 +95,7 @@ def save_pdf(doc_id: str, original_filename: str, content: bytes) -> Tuple[Path,
         try:
             s3_key = upload_bytes_to_s3(doc_id, stored_filename, original_filename, content)
             storage_backend = "s3+local"
-        except (ClientError, BotoCoreError) as exc:
+        except Exception as exc:
             logger.warning("S3 upload failed, kept local copy: %s", exc)
             s3_key = None
 
@@ -113,7 +114,7 @@ def generate_presigned_url(s3_key: str, expires_in: int = 300) -> Optional[str]:
             Params={"Bucket": settings.s3_bucket_name, "Key": s3_key},
             ExpiresIn=expires_in,
         )
-    except (ClientError, BotoCoreError) as exc:
+    except Exception as exc:
         logger.warning("Failed to generate S3 presigned URL for %s: %s", s3_key, exc)
         return None
 
@@ -130,5 +131,5 @@ def delete_pdf(stored_filename: str, s3_key: Optional[str] = None) -> None:
             client = _get_s3_client()
             client.delete_object(Bucket=settings.s3_bucket_name, Key=s3_key)
             logger.info("Deleted s3://%s/%s", settings.s3_bucket_name, s3_key)
-        except (ClientError, BotoCoreError) as exc:
+        except Exception as exc:
             logger.warning("S3 delete failed for %s: %s", s3_key, exc)

@@ -44,8 +44,21 @@ async def lifespan(_app: FastAPI):
     settings.upload_path
     settings.data_path
     init_db()
+    if settings.auto_seed_on_empty and embedding_service.count_chunks() == 0:
+        try:
+            from seed_knowledge_base import seed_knowledge_base
+
+            count = seed_knowledge_base(skip_existing=True)
+            logger.info("Auto-seeded %d sample MCE PDFs (%d chunks).", count, embedding_service.count_chunks())
+        except Exception as exc:
+            logger.warning("Auto-seed warning: %s", exc)
     logger.info("CampusMind AI (MCE) started in %s mode.", settings.app_env)
-    logger.info("LLM provider: %s | Embedding model: %s", settings.llm_provider, settings.embedding_model)
+    logger.info(
+        "Vector store: %s | Embedding: %s | LLM: %s",
+        embedding_service.backend_mode,
+        embedding_service.active_embedding_label,
+        settings.llm_provider,
+    )
     yield
     logger.info("CampusMind AI shutting down.")
 
@@ -130,7 +143,7 @@ def health_check() -> HealthResponse:
         documents_indexed=docs_count,
         chunks_indexed=chunks_count,
         open_tickets=open_tickets,
-        embedding_model=settings.embedding_model,
+        embedding_model=embedding_service.active_embedding_label,
         llm_provider=settings.llm_provider,
         s3_enabled=settings.use_s3,
         timestamp=utc_now_iso(),
