@@ -3,23 +3,23 @@
  * Frontend API Configuration
  *
  * Smart Origin Detection:
- * - When served directly by FastAPI (http://127.0.0.1:8000), uses same origin.
- * - When opened via Live Server / file:// / CloudFront, points to API_OVERRIDE
- *   or defaults to http://127.0.0.1:8000 for local development.
- *
- * AWS Deployment:
- *   Set API_OVERRIDE to your EC2 HTTPS endpoint (e.g. "https://api.your-domain.edu.in").
+ * - Local single-server (http://127.0.0.1:8000 or localhost:8000): uses same origin.
+ * - Cloudflare Pages / CloudFront / remote hosting: uses DEPLOYED_API_URL below.
  *
  * SECURITY: Never put passwords, API keys, OpenAI/Gemini keys, or AWS credentials here.
  */
-const API_OVERRIDE = ""; // e.g. "https://api.mce-helpdesk.edu.in" on AWS CloudFront
+const DEPLOYED_API_URL = "https://campusmind-ai-backend-g0zt.onrender.com";
 
 function resolveApiBaseUrl() {
-  if (API_OVERRIDE) return API_OVERRIDE.replace(/\/$/, "");
-  if (window.location.protocol.startsWith("http") && window.location.port === "8000") {
+  const host = window.location.hostname;
+  if (
+    window.location.protocol.startsWith("http") &&
+    (host === "127.0.0.1" || host === "localhost") &&
+    window.location.port === "8000"
+  ) {
     return window.location.origin;
   }
-  return "http://127.0.0.1:8000";
+  return DEPLOYED_API_URL.replace(/\/$/, "");
 }
 
 window.CAMPUSMIND_CONFIG = {
