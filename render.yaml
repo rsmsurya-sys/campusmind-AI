@@ -34,9 +34,9 @@ services:
         value: "0.24"
       - key: USE_S3
         value: "false"
-      # Replace with your exact Cloudflare Pages URL after Step 2 (e.g. https://campusmind-ai.pages.dev)
+      # Cloudflare Workers frontend URL (no trailing slash)
       - key: CORS_ORIGINS
-        value: https://campusmind-ai.pages.dev
+        value: https://campusmind-ai.rsmsurya576.workers.dev
       # Optional: Add GEMINI_API_KEY in Render dashboard for fluent Tamil + Gemini embeddings
       - key: GEMINI_API_KEY
         sync: false
